@@ -10,6 +10,7 @@ export default function Nav() {
   const pathname = usePathname();
   const { user, signOut } = useAuth();
 
+  const isHome = pathname === "/";
   const isLibrary =
     pathname.startsWith("/biblioteca") ||
     pathname.startsWith("/juegos") ||
@@ -29,6 +30,9 @@ export default function Nav() {
           </div>
         </Link>
         <div className="links">
+          <Link href="/" className={isHome ? "active" : ""}>
+            Inicio
+          </Link>
           <Link href="/biblioteca" className={isLibrary ? "active" : ""}>
             Biblioteca
           </Link>
@@ -67,6 +71,9 @@ export default function Nav() {
         <div className="pixel neon-cyan" style={{ fontSize: 11, marginBottom: 16 }}>
           MENÚ
         </div>
+        <Link href="/" className={isHome ? "active" : ""} onClick={close}>
+          Inicio
+        </Link>
         <Link href="/biblioteca" className={isLibrary ? "active" : ""} onClick={close}>
           Biblioteca
         </Link>
