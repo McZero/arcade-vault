@@ -1,6 +1,6 @@
 # SPEC 02 — Home (landing) de Arcade Vault
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01 (navbar, footer, `lib/games.ts`, tema en `app/globals.css`)
 > **Date:** 2026-11-27
 > **Objective:** Implementar en `/` el home de la referencia `references/home.jsx` (hero, por qué, juegos, stats, actividad, precios y CTA final) sin la sección "Acerca de", moviendo la biblioteca a `/biblioteca`.
@@ -96,21 +96,21 @@ Los nombres son decisión de esta spec; si el implementador necesita otro corte,
 
 ## Acceptance criteria
 
-- [ ] `npm run lint` termina sin errores ni warnings.
-- [ ] `npm run build` termina sin errores.
-- [ ] `/` muestra el home y no la biblioteca; `/biblioteca` muestra la biblioteca de SPEC 01 con sus 8 tarjetas y filtros funcionando.
-- [ ] El hero muestra "▸ INSERTA UNA MONEDA_", las 3 líneas "EL ARCADE / CLÁSICO ESTÁ / DE VUELTA", los botones "▶ EXPLORAR JUEGOS" y "✦ CREAR CUENTA", "DESLIZA ▼" y 8 siluetas animadas.
-- [ ] Existen las secciones "// 01 ¿POR QUÉ ARCADE VAULT?" con 4 cards, "// 02 JUEGOS DISPONIBLES AHORA" con exactamente 6 mini-cards, "// 03 ACTIVIDAD EN VIVO" con 7 filas de ticker y 5 de top jugadores, y "// 04 PRECIOS" con 6 beneficios y 3 preguntas.
-- [ ] La banda de stats muestra "12+ JUEGOS", "MILES DE PARTIDAS" y "GLOBAL RANKING".
-- [ ] Ninguna parte del home menciona "ACERCA DE", ni existe ruta `/about`, ni link "Acerca de" en la navbar.
-- [ ] Click en una mini-card navega a `/juegos/[id]` del juego correcto.
-- [ ] "EXPLORAR JUEGOS", "VER TODOS LOS JUEGOS →" e "INSERTAR MONEDA →" navegan a `/biblioteca`; "CREAR CUENTA" y "EMPEZAR GRATIS →" a `/acceso`; "VER SALÓN →" a `/salon`.
-- [ ] Las secciones con `.reveal` empiezan ocultas y reciben la clase `in` al entrar en pantalla al hacer scroll; no hay error de hidratación en consola.
-- [ ] La navbar muestra "Inicio", "Biblioteca" y "Salón de la Fama"; "Inicio" está activo solo en `/`, "Biblioteca" en `/biblioteca`, `/juegos/*` y `/jugar/*`, y "Salón de la Fama" en `/salon`. El panel móvil incluye los mismos links.
-- [ ] Los botones "VOLVER AL VAULT" del detalle, del reproductor y del salón llevan a `/biblioteca`.
-- [ ] Todas las rutas de SPEC 01 (`/biblioteca`, `/juegos/bloque-buster`, `/jugar/bloque-buster`, `/acceso`, `/salon`) renderizan sin errores en consola y sin cambios visuales.
-- [ ] A 375 px de ancho no hay scroll horizontal; feature-grid pasa a 1 columna, mini-rail a 2, stats y activity a 1 columna, y pricing a 1 columna.
-- [ ] La apariencia del home coincide visualmente con `references/arcade-vault-standalone.html` (mismas clases, mismo texto, sin la sección Acerca de).
+- [x] `npm run lint` termina sin errores ni warnings.
+- [x] `npm run build` termina sin errores.
+- [x] `/` muestra el home y no la biblioteca; `/biblioteca` muestra la biblioteca de SPEC 01 con sus 8 tarjetas y filtros funcionando.
+- [x] El hero muestra "▸ INSERTA UNA MONEDA_", las 3 líneas "EL ARCADE / CLÁSICO ESTÁ / DE VUELTA", los botones "▶ EXPLORAR JUEGOS" y "✦ CREAR CUENTA", "DESLIZA ▼" y 8 siluetas animadas.
+- [x] Existen las secciones "// 01 ¿POR QUÉ ARCADE VAULT?" con 4 cards, "// 02 JUEGOS DISPONIBLES AHORA" con exactamente 6 mini-cards, "// 03 ACTIVIDAD EN VIVO" con 7 filas de ticker y 5 de top jugadores, y "// 04 PRECIOS" con 6 beneficios y 3 preguntas.
+- [x] La banda de stats muestra "12+ JUEGOS", "MILES DE PARTIDAS" y "GLOBAL RANKING".
+- [x] Ninguna parte del home menciona "ACERCA DE", ni existe ruta `/about`, ni link "Acerca de" en la navbar.
+- [x] Click en una mini-card navega a `/juegos/[id]` del juego correcto.
+- [x] "EXPLORAR JUEGOS", "VER TODOS LOS JUEGOS →" e "INSERTAR MONEDA →" navegan a `/biblioteca`; "CREAR CUENTA" y "EMPEZAR GRATIS →" a `/acceso`; "VER SALÓN →" a `/salon`.
+- [x] Las secciones con `.reveal` empiezan ocultas y reciben la clase `in` al entrar en pantalla al hacer scroll; no hay error de hidratación en consola.
+- [x] La navbar muestra "Inicio", "Biblioteca" y "Salón de la Fama"; "Inicio" está activo solo en `/`, "Biblioteca" en `/biblioteca`, `/juegos/*` y `/jugar/*`, y "Salón de la Fama" en `/salon`. El panel móvil incluye los mismos links.
+- [x] Los botones "VOLVER AL VAULT" del detalle, del reproductor y del salón llevan a `/biblioteca`.
+- [x] Todas las rutas de SPEC 01 (`/biblioteca`, `/juegos/bloque-buster`, `/jugar/bloque-buster`, `/acceso`, `/salon`) renderizan sin errores en consola y sin cambios visuales.
+- [x] A 375 px de ancho no hay scroll horizontal; feature-grid pasa a 1 columna, mini-rail a 2, stats y activity a 1 columna, y pricing a 1 columna.
+- [x] La apariencia del home coincide visualmente con `references/arcade-vault-standalone.html` (mismas clases, mismo texto, sin la sección Acerca de).
 
 ## Decisions
 
@@ -124,14 +124,14 @@ Los nombres son decisión de esta spec; si el implementador necesita otro corte,
 
 ## Risks
 
-| Riesgo | Mitigación |
-| --- | --- |
-| `references/templates/` borrado; la referencia vive en otra ruta | Esta spec fija `references/home.jsx`, `references/styles.css` y `references/arcade-vault-standalone.html` como fuente única. |
-| Cambiar la ruta de la biblioteca deja links `/` rotos de sentido | Paso 1 lista cada archivo afectado y los criterios verifican los tres botones "VOLVER AL VAULT". |
-| Copiar CSS en bloque arrastra reglas de `about` o de variantes de tema | El paso 2 prohíbe esas clases; revisar el diff de `globals.css`. |
-| `.reveal` oculta contenido si el JS falla o tarda | El estado inicial depende de `.reveal` y `reveal.tsx`; verificar en recarga fría que las secciones aparecen al hacer scroll. |
-| `IntersectionObserver` observa elementos antes del montaje o tras navegar | Observar dentro de `useEffect` y desconectar en el cleanup. |
-| Next 16.4.6 con cambios incompatibles | El paso 0 obliga a leer `node_modules/next/dist/docs/` antes de escribir código. |
+| Riesgo                                                                    | Mitigación                                                                                                                   |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `references/templates/` borrado; la referencia vive en otra ruta          | Esta spec fija `references/home.jsx`, `references/styles.css` y `references/arcade-vault-standalone.html` como fuente única. |
+| Cambiar la ruta de la biblioteca deja links `/` rotos de sentido          | Paso 1 lista cada archivo afectado y los criterios verifican los tres botones "VOLVER AL VAULT".                             |
+| Copiar CSS en bloque arrastra reglas de `about` o de variantes de tema    | El paso 2 prohíbe esas clases; revisar el diff de `globals.css`.                                                             |
+| `.reveal` oculta contenido si el JS falla o tarda                         | El estado inicial depende de `.reveal` y `reveal.tsx`; verificar en recarga fría que las secciones aparecen al hacer scroll. |
+| `IntersectionObserver` observa elementos antes del montaje o tras navegar | Observar dentro de `useEffect` y desconectar en el cleanup.                                                                  |
+| Next 16.4.6 con cambios incompatibles                                     | El paso 0 obliga a leer `node_modules/next/dist/docs/` antes de escribir código.                                             |
 
 ## What is **not** in this spec
 

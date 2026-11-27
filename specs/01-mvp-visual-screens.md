@@ -1,6 +1,7 @@
 # SPEC 01 — MVP visual de Arcade Vault (5 pantallas con juegos placeholder)
 
 > **Status:** Implementado
+> **Nota:** SPEC 02 movió la biblioteca a `/biblioteca`; las referencias a `/` en esta spec describen el estado original.
 > **Depends on:** Ninguna (el tema CSS y las fuentes ya existen en `app/globals.css` y `app/layout.tsx`)
 > **Date:** 2026-11-26
 > **Objective:** Portar las 5 pantallas de `references/templates/` (biblioteca, detalle, reproductor, acceso y salón de la fama) a rutas del App Router de Next.js con datos mock y sin implementar ningún juego real.

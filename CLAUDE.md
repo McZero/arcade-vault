@@ -4,7 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Arcade Vault: online game platform where players compete for points. Early stage (scaffold from Create Next App; only `app/layout.tsx`, `app/page.tsx`, `app/globals.css` exist).
+Arcade Vault: online game platform where players compete for points. MVP visual con datos mock (sin backend ni juegos reales).
+
+Rutas: `/` (home, SPEC 02), `/biblioteca`, `/juegos/[id]`, `/jugar/[id]` (reproductor placeholder), `/acceso`, `/salon`.
+Specs en `specs/` (01 MVP visual, 02 home). Referencias de diseño en `references/` (`home.jsx`, `styles.css`, `arcade-vault-standalone.html`).
 
 ## Skills
 
