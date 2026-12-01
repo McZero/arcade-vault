@@ -1,6 +1,6 @@
 # SPEC 03 — Página "Sobre nosotros" y formulario de contacto con Resend
 
-> **Status:** APROBADO
+> **Status:** Implementado
 > **Depends on:** SPEC 01 (navbar, tema en `app/globals.css`), SPEC 02 (`components/home/reveal.tsx`, clase `.reveal`)
 > **Date:** 2026-12-01
 > **Objective:** Implementar en `/sobre-nosotros` la página About + Contacto de `references/about.jsx` y enviar el mensaje del formulario por correo con Resend mediante una Server Action.
@@ -94,22 +94,22 @@ Los nombres son decisión de esta spec; si el implementador necesita otro corte,
 
 ## Acceptance criteria
 
-- [ ] `npm run lint` termina sin errores ni warnings.
-- [ ] `npm run build` termina sin errores.
-- [ ] `/sobre-nosotros` muestra "▸ ACERCA DE", "ACERCA DE ARCADE VAULT", el texto de misión, 3 highlights, "▸ CONTACTO", "CONTÁCTANOS" y los 3 tips (`RESPUESTA EN 24-48H`, `SUGERENCIAS BIENVENIDAS`, `SIN SPAM, JAMÁS`).
-- [ ] La navbar y el panel móvil muestran "Sobre nosotros"; solo está activo en `/sobre-nosotros`.
-- [ ] Enviar el formulario con algún campo vacío no llama a Resend, aplica `shake` y no muestra la terminal de éxito.
-- [ ] Un correo con formato inválido es rechazado por la Server Action con estado `invalid`, aunque se salte la validación del navegador.
-- [ ] Con datos válidos y `.env.local` configurado, llega un correo a `CONTACT_TO_EMAIL` con asunto `Contacto Arcade Vault — {nombre}`, remitente `onboarding@resend.dev` y `Reply-To` igual al correo del visitante.
-- [ ] Tras enviar, se ve la terminal con `> MENSAJE RECIBIDO. TE RESPONDEREMOS PRONTO. GRACIAS, {NOMBRE EN MAYÚSCULAS}.`; "ENVIAR OTRO MENSAJE" restablece el formulario vacío.
-- [ ] Durante el envío el botón queda deshabilitado, así que un doble clic no envía dos correos.
-- [ ] Sin `RESEND_API_KEY` o con una clave inválida, el formulario muestra un mensaje de error, conserva lo escrito y no muestra la terminal de éxito; la clave nunca aparece en el cliente ni en la respuesta.
-- [ ] Con el campo honeypot `website` relleno, no se envía ningún correo.
-- [ ] Un mensaje con más de 2000 caracteres es rechazado con estado `invalid`.
-- [ ] `RESEND_API_KEY` no se importa desde ningún Client Component y `.env.local` no está versionado.
-- [ ] A 375 px de ancho no hay scroll horizontal; `highlight-row` y `contact-grid` pasan a 1 columna.
-- [ ] Las rutas de SPEC 01 y SPEC 02 siguen renderizando sin errores en consola ni cambios visuales.
-- [ ] No hay error de hidratación en consola en `/sobre-nosotros`.
+- [x] `npm run lint` termina sin errores ni warnings.
+- [x] `npm run build` termina sin errores.
+- [x] `/sobre-nosotros` muestra "▸ ACERCA DE", "ACERCA DE ARCADE VAULT", el texto de misión, 3 highlights, "▸ CONTACTO", "CONTÁCTANOS" y los 3 tips (`RESPUESTA EN 24-48H`, `SUGERENCIAS BIENVENIDAS`, `SIN SPAM, JAMÁS`).
+- [x] La navbar y el panel móvil muestran "Sobre nosotros"; solo está activo en `/sobre-nosotros`.
+- [x] Enviar el formulario con algún campo vacío no llama a Resend, aplica `shake` y no muestra la terminal de éxito.
+- [x] Un correo con formato inválido es rechazado por la Server Action con estado `invalid`, aunque se salte la validación del navegador.
+- [x] Con datos válidos y `.env.local` configurado, llega un correo a `CONTACT_TO_EMAIL` con asunto `Contacto Arcade Vault — {nombre}`, remitente `onboarding@resend.dev` y `Reply-To` igual al correo del visitante.
+- [x] Tras enviar, se ve la terminal con `> MENSAJE RECIBIDO. TE RESPONDEREMOS PRONTO. GRACIAS, {NOMBRE EN MAYÚSCULAS}.`; "ENVIAR OTRO MENSAJE" restablece el formulario vacío.
+- [x] Durante el envío el botón queda deshabilitado, así que un doble clic no envía dos correos.
+- [x] Sin `RESEND_API_KEY` o con una clave inválida, el formulario muestra un mensaje de error, conserva lo escrito y no muestra la terminal de éxito; la clave nunca aparece en el cliente ni en la respuesta.
+- [x] Con el campo honeypot `website` relleno, no se envía ningún correo.
+- [x] Un mensaje con más de 2000 caracteres es rechazado con estado `invalid`.
+- [x] `RESEND_API_KEY` no se importa desde ningún Client Component y `.env.local` no está versionado.
+- [x] A 375 px de ancho no hay scroll horizontal; `highlight-row` y `contact-grid` pasan a 1 columna.
+- [x] Las rutas de SPEC 01 y SPEC 02 siguen renderizando sin errores en consola ni cambios visuales.
+- [x] No hay error de hidratación en consola en `/sobre-nosotros`.
 
 ## Decisions
 

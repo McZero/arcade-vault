@@ -6,8 +6,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Arcade Vault: online game platform where players compete for points. MVP visual con datos mock (sin backend ni juegos reales).
 
-Rutas: `/` (home, SPEC 02), `/biblioteca`, `/juegos/[id]`, `/jugar/[id]` (reproductor placeholder), `/acceso`, `/salon`.
-Specs en `specs/` (01 MVP visual, 02 home). Referencias de diseño en `references/` (`home.jsx`, `styles.css`, `arcade-vault-standalone.html`).
+Rutas: `/` (home, SPEC 02), `/biblioteca`, `/juegos/[id]`, `/jugar/[id]` (reproductor placeholder), `/acceso`, `/salon`, `/sobre-nosotros` (About + contacto, SPEC 03).
+Specs en `specs/` (01 MVP visual, 02 home, 03 sobre nosotros y contacto con Resend). Las tres están **Implementadas**. Referencias de diseño en `references/` (`home.jsx`, `about.jsx`, `nav.jsx`, `styles.css`, `arcade-vault-standalone.html`).
+
+## Contact form (SPEC 03)
+
+- El formulario de `/sobre-nosotros` envía correo con Resend desde la Server Action `sendContactMessage` (`app/actions/contact.ts`). Solo `components/about/contact-form.tsx` es Client Component.
+- Validación compartida cliente/servidor en `lib/contact.ts` (`validateContact`, `CONTACT_LIMITS`). El honeypot es el campo `website`.
+- Variables de entorno en `.env.local` (ignorado por git; plantilla en `.env.example`): `RESEND_API_KEY` y `CONTACT_TO_EMAIL`. Nunca importar `resend` ni leer la clave desde un Client Component.
+- Remitente fijo `onboarding@resend.dev`: Resend solo entrega al correo dueño de la cuenta. Un dominio propio verificado queda para otra spec.
+- Fuera de alcance, pendiente de specs propias: rate limit o CAPTCHA, guardar mensajes, correo de confirmación al visitante, plantillas React Email.
 
 ## Skills
 
