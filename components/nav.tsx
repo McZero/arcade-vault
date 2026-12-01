@@ -16,6 +16,7 @@ export default function Nav() {
     pathname.startsWith("/juegos") ||
     pathname.startsWith("/jugar");
   const isSalon = pathname.startsWith("/salon");
+  const isAbout = pathname.startsWith("/sobre-nosotros");
   const isAuth = pathname.startsWith("/acceso");
 
   const close = () => setOpen(false);
@@ -38,6 +39,9 @@ export default function Nav() {
           </Link>
           <Link href="/salon" className={isSalon ? "active" : ""}>
             Salón de la Fama
+          </Link>
+          <Link href="/sobre-nosotros" className={isAbout ? "active" : ""}>
+            Sobre nosotros
           </Link>
         </div>
         <div className="spacer"></div>
@@ -79,6 +83,9 @@ export default function Nav() {
         </Link>
         <Link href="/salon" className={isSalon ? "active" : ""} onClick={close}>
           Salón de la Fama
+        </Link>
+        <Link href="/sobre-nosotros" className={isAbout ? "active" : ""} onClick={close}>
+          Sobre nosotros
         </Link>
         <Link href="/acceso" className={isAuth ? "active" : ""} onClick={close}>
           {user ? "Cuenta" : "Iniciar Sesión"}
