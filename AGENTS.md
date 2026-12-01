@@ -28,3 +28,17 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Project status (Arcade Vault)
+
+MVP visual con datos mock, sin backend ni juegos reales. Specs 01 (MVP visual), 02 (home) y 03 (sobre nosotros y contacto) están **Implementadas** (`specs/`).
+
+Rutas: `/`, `/biblioteca`, `/juegos/[id]`, `/jugar/[id]`, `/acceso`, `/salon`, `/sobre-nosotros`.
+
+Contacto (SPEC 03):
+
+- Server Action `sendContactMessage` en `app/actions/contact.ts`; envío con Resend. Solo `components/about/contact-form.tsx` es Client Component.
+- Validación compartida en `lib/contact.ts`. Honeypot: campo `website`.
+- Requiere `RESEND_API_KEY` y `CONTACT_TO_EMAIL` en `.env.local` (plantilla en `.env.example`). Nunca exponer la clave al cliente.
+- Remitente `onboarding@resend.dev`: Resend solo entrega al correo dueño de la cuenta.
+- Fuera de alcance: dominio propio en Resend, rate limit o CAPTCHA, guardar mensajes, correo de confirmación.
